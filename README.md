@@ -28,6 +28,8 @@ It plugs in between the desk's control box and its handset. The handset keeps wo
 
 **Known behaviour.** During testing there was an unexplained edge case: on a handful of occasions the control box clicked more than the usual once as it went back to sleep. No harmful behaviour was seen beyond that, and it couldn't be reproduced. On one of those occasions the handset had stopped responding with its screen dark, and unplugging and replugging the handset cleared it. The **Handset not responding** sensor turns on if this happens.
 
+**After a power cut.** The board starts faster than most Wi-Fi equipment. If it can't find your Wi-Fi it starts its fallback hotspot, and it may stay there after the Wi-Fi returns. The desk still works from the handset. If it hasn't come back in Home Assistant once your Wi-Fi is running, unplug the desk cable from the board, wait a few seconds and plug it back in. To stop it happening, delete the `ap:` block and the `captive_portal:` line from your config; the board then keeps trying your Wi-Fi until it connects, but changing its Wi-Fi details later needs a USB install.
+
 ---
 
 ## Will it work with my desk?
